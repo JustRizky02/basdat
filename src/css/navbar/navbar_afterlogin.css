@@ -1,0 +1,109 @@
+/* Navbar Container */
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+.navbar-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+    flex-shrink: 0;
+}
+
+/* Navbar Menu */
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar-menu li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-menu li a:hover {
+    color: deepskyblue;
+}
+
+/* Profil di Navbar */
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 8px; /* Jarak antara ikon dan nama */
+}
+
+.profile-icon {
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.profile-icon:hover {
+    color: #007bff;
+}
+
+.profile-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+}
+
+.profile-name:hover {
+    color: #007bff;
+}
+
+/* Popup Profil */
+.profile-popup {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    z-index: 1001;
+}
+
+.profile-popup p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.logout-btn {
+    margin-top: 10px;
+    width: 90%;
+    padding: 10px;
+    border: 2px solid red;
+    background-color: white;
+    color: red;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: red;
+    color: white;
+    border-color: darkred;
+}

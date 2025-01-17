@@ -1,0 +1,18 @@
+/* CardUlasan.css */
+.card-ulasan {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    width: 300px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.card-ulasan p {
+    font-style: italic;
+    color: #333;
+}
+.card-ulasan h4 {
+    text-align: right;
+    margin-top: 1rem;
+    color: #007BFF;
+}

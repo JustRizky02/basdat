@@ -1,0 +1,62 @@
+.card-villa-list {
+    border: none; /* Hilangkan border default */
+    padding: 0;
+    width: 300px; /* Sesuaikan lebar dengan desain */
+    background: #fff; /* Warna latar belakang */
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Tambahkan bayangan */
+    overflow: hidden; /* Potong konten yang melampaui batas */
+    text-align: left; /* Teks rata kiri */
+    font-family: Arial, sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Tambahkan transisi */
+    margin: 20px;
+    text-decoration: none; /* Menghapus garis bawah secara global */
+    color: inherit; /* Menggunakan warna teks default */
+}
+
+.card-villa-list:hover {
+    transform: translateY(-10px); /* Naik 10px ke atas */
+    box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.2); /* Tingkatkan bayangan */
+}
+
+.image-card-list {
+    width: 100%;
+    height: 200px; /* Tinggi gambar */
+    overflow: hidden;
+}
+
+.image-card-list img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.content-card-list {
+    padding: 16px;
+}
+
+.name-list {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #000; /* Warna teks nama */
+    margin-bottom: 8px;
+}
+
+.price-list {
+    font-size: 1rem;
+    color: #007bff; /* Warna teks harga */
+    font-weight: 500;
+}
+
+.villa-link-list {
+    font-size: 0.9rem;
+    color: #007bff; /* Warna teks link */
+    text-decoration: none;
+    margin-top: 8px;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.villa-link-list:hover {
+    color: #0056b3; /* Warna teks link saat hover */
+}

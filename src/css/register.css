@@ -52,3 +52,32 @@ body {
 .register-button:hover {
     background-color: #1c6ea4;
 }
+
+.input-valid {
+    border: 1px solid green;
+}
+
+.input-invalid {
+    border: 1px solid red;
+}
+
+.password-container {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #2980b9;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #1c6ea4;
+}

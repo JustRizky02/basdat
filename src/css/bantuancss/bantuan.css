@@ -1,0 +1,97 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 0;
+}
+
+.bantuan {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.bantuan__container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+
+    width: 90%;
+}
+
+.form-card__title {
+    text-align: center;
+    color: #2563eb;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.form-card__group {
+    margin-bottom: 15px;
+}
+
+.form-card__label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+.form-card__input,
+.form-card__select,
+.form-card__textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-card__input:focus,
+.form-card__select:focus,
+.form-card__textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+    outline: none;
+}
+
+.form-card__submit {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-card__submit:hover {
+    background-color: #1e3a8a;
+}
+
+.bantuan__thankyou {
+    text-align: center;
+}
+
+.bantuan__title--thankyou {
+    font-size: 1.5rem;
+    color: #22c55e;
+    margin-bottom: 10px;
+}
+
+.bantuan__message {
+    color: #4b5563;
+}

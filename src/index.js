@@ -4,7 +4,12 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import Register from './pages/register';
+import Login from './pages/login';
 import {createBrowserRouter,RouterProvider} from "react-router-dom";
+import Listvilla from "./pages/villa/villa";
+import DetailVilla from "./pages/villa/detail_villa";
+import Bantuan from "./pages/bantuan/bantuan";
+import TentangKami from "./pages/tentang_kami/tentang_kami";
 
 const router = createBrowserRouter([
     {
@@ -14,7 +19,27 @@ const router = createBrowserRouter([
     {
         path:'/register',
         element:<Register />,
-    }
+    },
+    {
+        path:'/login',
+        element:<Login />,
+    },
+    {
+        path:'/List',
+        element:<Listvilla />,
+    },
+    {
+        path:'/List/detail',
+        element:<DetailVilla />,
+    },
+    {
+        path:'/Bantuan',
+        element:<Bantuan />,
+    },
+    {
+        path:'/Tentangkami',
+        element:<TentangKami />,
+    },
 ]);
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

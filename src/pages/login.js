@@ -1,6 +1,6 @@
 import React from "react";
 import "../css/login.css";
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Login() {
     return (
@@ -8,8 +8,8 @@ function Login() {
             <h1 className="welcome-text">WELCOME</h1>
             <form className="login-form">
                 <input
-                    type="text"
-                    placeholder="Enter your username"
+                    type="email"
+                    placeholder="Enter your Email"
                     className="input-field"
                 />
                 <input
@@ -20,10 +20,11 @@ function Login() {
                 <button type="submit" className="login-button">
                     LOGIN
                 </button>
-                <Link to={`/register`}>
-                <button type="submit" className="register-button">
-                    REGISTER
-                </button>
+                <Link to="/register" className="register-link">
+                    Belum punya akun? Silahkan disini.
+                </Link>
+                <Link to="/" className="backtohome-link">
+                    Kembali ke halaman utama
                 </Link>
             </form>
         </div>
