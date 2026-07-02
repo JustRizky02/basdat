@@ -13,6 +13,8 @@
     background-position: center; /* Posisi gambar di tengah */
     background-repeat: no-repeat; /* Jangan mengulang gambar */
     color: white; /* Menyesuaikan warna teks agar kontras dengan gambar */
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -45,6 +47,9 @@
     padding: 2rem;
     background: #fff;
     margin: 1rem 0;
+}
+.villa-section h2{
+    margin-bottom: 10px;
 }
 .villa-list, .advantages-list, .reviews-list {
     display: flex;

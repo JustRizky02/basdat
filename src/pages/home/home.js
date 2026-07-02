@@ -1,66 +1,63 @@
-// Home.js
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../../css/homecss/home.css";
-import CardVilla from "./card/card_villa";
-import CardKelebihan from "./card/card_kelebihan";
-import CardUlasan from "./card/card_ulasan";
+import CardVillaList from "../villa/card_villa/card_villalist"; // Gunakan komponen villa list
 import Navbar from "../navbar/navbar";
 import Footer from "../footer/footer";
-import NavbarAfter from "../navbar/navbar_afterlogin";
+import { db } from "../../config/firebase";
+import { collection, getDocs } from "firebase/firestore";
 
 const Home = () => {
-    return (
-        <div className="home-container">
-            <NavbarAfter/>
-            {/* Hero Section */}
-            <section className="hero">
+  const [villas, setVillas] = useState([]);
 
-                <h1>Temukan Villa Idaman Anda</h1>
-                <p>
-                    Rasakan kenyamanan di Villa Impian Anda! Nikmati pemandangan indah,
-                </p>
-                <p>fasilitas lengkap, dan suasana yang menenangkan di setiap sudut villa kami.</p>
-                <button className = "button-cari">Cari Villa Sekarang</button>
-            </section>
+  useEffect(() => {
+    const fetchVillas = async () => {
+      try {
+        const villasCollection = collection(db, "villas");
+        const villaSnapshot = await getDocs(villasCollection);
+        const villaList = villaSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setVillas(villaList);
+      } catch (error) {
+        console.error("Error fetching villas: ", error);
+      }
+    };
 
+    fetchVillas();
+  }, []);
 
-            {/* Pilihan Villa */}
-            <section className="villa-section">
-                <h2>Pilihan Villa Terbaik untuk Liburan Tak Terlupakan</h2>
-                <div className="villa-list">
-                    <CardVilla image="assets/gambar1.png" name="Villa Asbun" price="1,000,000/malam"/>
-                    <CardVilla image="assets/gambar1.png" name="Villa Asbun" price="1,200,000/malam"/>
-                    <CardVilla image="assets/gambar1.png" name="Villa Asbun" price="1,500,000/malam"/>
-                </div>
-                <button className="button-lihat-semua">Lihat Semua Villa</button>
-            </section>
+  return (
+    <div className="home-container">
+      <Navbar />
+      {/* Hero Section */}
+      <section className="hero">
+        <h1>Temukan Villa Idaman Anda</h1>
+        <p>
+          Rasakan kenyamanan di Villa Impian Anda! Nikmati pemandangan indah,
+        </p>
+        <p>
+          fasilitas lengkap, dan suasana yang menenangkan di setiap sudut villa
+          kami.
+        </p>
+        <button className="button-cari">Cari Villa Sekarang</button>
+      </section>
 
-            {/* Kenapa Memilih Kami */}
-            <section className="advantages-section">
-                <h2>Kenapa Memilih Kami?</h2>
-                <div className="advantages-list">
-                    <CardKelebihan title="Villa Premium" description="Nikmati fasilitas terbaik di setiap villa kami."/>
-                    <CardKelebihan title="Reservasi Mudah" description="Proses reservasi cepat dan praktis."/>
-                    <CardKelebihan title="Review & Rekomendasi Nyata"
-                                   description="Berdasarkan pengalaman pelanggan kami."/>
-                </div>
-            </section>
-
-            {/* Ulasan Pelanggan */}
-            <section className="reviews-section">
-                <h2>Apa Kata Mereka yang Sudah Menginap?</h2>
-                <div className="reviews-list">
-                    <CardUlasan
-                        text="Pengalaman yang sangat nyaman! Kami menikmati kenyamanan dan ketenangan di villa pilihan kami."
-                        author="John Doe"/>
-                    <CardUlasan text="Villa ini benar-benar terbaik! Sangat cocok untuk liburan keluarga."
-                                author="Jane Smith"/>
-                    <CardUlasan text="Pelayanan yang luar biasa! Kami pasti akan kembali lagi." author="Alex Johnson"/>
-                </div>
-            </section>
-            <Footer />
+      {/* Pilihan Villa */}
+      <section className="villa-section">
+        <h2>Pilihan Villa Terbaik untuk Liburan Tak Terlupakan</h2>
+        <div className="villa-list">
+          {villas.slice(0, 3).map((villa) => (
+            <CardVillaList key={villa.id} villa={villa} />
+          ))}
         </div>
-    );
+        <button className="button-lihat-semua">Lihat Semua Villa</button>
+      </section>
+
+      {/* Section tambahan */}
+      <Footer />
+    </div>
+  );
 };
 
 export default Home;
