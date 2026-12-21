@@ -1,10 +1,36 @@
-import React from "react";
-import "../../css/villacss/cssvilla.css"; // Pastikan Anda memiliki file CSS terpisah untuk styling
-//import { Link } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
 import Navbar from "../navbar/navbar";
 import CardVillalist from "../villa/card_villa/card_villalist";
 import Footer from "../footer/footer";
-//import {Link} from "react-router-dom";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../../config/firebase";
+import {
+  AdjustmentsHorizontalIcon,
+  ChevronDownIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+
+const SORT_OPTIONS = [
+  { value: "recommended", label: "Rekomendasi" },
+  { value: "price-asc", label: "Harga: Termurah" },
+  { value: "price-desc", label: "Harga: Termahal" },
+  { value: "name-asc", label: "Nama: A - Z" },
+];
+
+const EMPTY_FILTERS = {
+  location: "",
+  minPrice: "",
+  maxPrice: "",
+  capacity: "",
+  sort: "recommended",
+};
+
+const formatPrice = (value) =>
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(value);
 
 function Listvilla() {
   const [villas, setVillas] = useState([]);
@@ -260,22 +286,61 @@ function Listvilla() {
         </div>
       </header>
 
-                <section className="villa-section">
-                    <h2>Pilihan Villa Terbaik untuk Liburan Tak Terlupakan</h2>
-                    <div className="villa-list">
-                        <CardVillalist image="assets/gambar1.png" name="Villa Asbun" price="1,000,000/malam"/>
-                        <CardVillalist image="assets/gambar1.png" name="Villa Asbun" price="1,200,000/malam" />
-                        <CardVillalist image="assets/gambar1.png" name="Villa Asbun" price="1,500,000/malam" />
-                        <CardVillalist name="Villa Asbun" price="1,200,000/malam" />
-                        <CardVillalist name="Villa Asbun" price="1,500,000/malam" />
-                        <CardVillalist name="Villa Asbun" price="1,200,000/malam" />
-                        <CardVillalist name="Villa Asbun" price="1,500,000/malam" />
-                    </div>
+      <section className="bg-white px-[clamp(20px,6vw,80px)] py-[clamp(2.5rem,5vw,4rem)]">
+        <div className="mx-auto mb-[2.2rem] flex max-w-[1100px] flex-wrap items-end justify-between gap-3 text-center sm:text-left">
+          <h2 className="mx-auto text-[clamp(1.4rem,3vw,2rem)] text-[#1a2b3c] sm:mx-0">
+            Pilihan Villa Terbaik untuk Liburan Tak Terlupakan
+          </h2>
+          {!loading && (
+            <p className="mx-auto text-[0.9rem] text-[#8a97a3] sm:mx-0">
+              {filteredVillas.length} villa ditemukan
+            </p>
+          )}
+        </div>
 
-                </section>
-            <Footer />
-            </div>
-            );
+        {loading ? (
+          <div className="mx-auto grid max-w-[1100px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6 max-sm:grid-cols-1">
+            {[1, 2, 3].map((placeholder) => (
+              <div
+                key={placeholder}
+                className="h-[280px] animate-shimmer rounded-[10px] bg-[linear-gradient(90deg,#eef1f4_25%,#f7f9fb_37%,#eef1f4_63%)] bg-[length:400%_100%]"
+              />
+            ))}
+          </div>
+        ) : filteredVillas.length > 0 ? (
+          <div className="mx-auto grid max-w-[1100px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6 max-sm:grid-cols-1">
+            {filteredVillas.map((villa, index) => (
+              <div
+                key={villa.id}
+                className="animate-card-fade-up"
+                style={{ animationDelay: `${Math.min(index, 6) * 0.08}s` }}
+              >
+                <CardVillalist villa={villa} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mx-auto max-w-[420px] animate-card-fade-up py-10 text-center">
+            <p className="mb-3 text-[2.2rem]">🏝️</p>
+            <p className="mb-4 text-[#556]">
+              Tidak ada villa yang cocok dengan pencarian atau filter Anda.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                resetFilters();
+              }}
+              className="cursor-pointer rounded-lg border-[1.5px] border-brand px-5 py-2 text-[0.9rem] font-semibold text-brand transition-colors duration-200 ease-[ease] hover:bg-brand hover:text-white"
+            >
+              Hapus semua filter
+            </button>
+          </div>
+        )}
+      </section>
+      <Footer />
+    </div>
+  );
 }
 
 export default Listvilla;

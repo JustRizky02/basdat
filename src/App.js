@@ -1,12 +1,8 @@
-
-import './App.css';
-//import Login from './pages/login';
-import Home from './pages/home/home';
+import "./App.css";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return (
-    <Home/>
-  );
+  return <AppRoutes />;
 }
 
 export default App;

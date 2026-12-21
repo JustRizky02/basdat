@@ -1,51 +1,20 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
-import Register from './pages/register';
-import Login from './pages/login';
-import {createBrowserRouter,RouterProvider} from "react-router-dom";
-import Listvilla from "./pages/villa/villa";
-import DetailVilla from "./pages/villa/detail_villa";
-import Bantuan from "./pages/bantuan/bantuan";
-import TentangKami from "./pages/tentang_kami/tentang_kami";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import reportWebVitals from "./reportWebVitals";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import { AuthProvider } from "./context/authContext";
 
-const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <App />,
-    },
-    {
-        path:'/register',
-        element:<Register />,
-    },
-    {
-        path:'/login',
-        element:<Login />,
-    },
-    {
-        path:'/List',
-        element:<Listvilla />,
-    },
-    {
-        path:'/List/detail',
-        element:<DetailVilla />,
-    },
-    {
-        path:'/Bantuan',
-        element:<Bantuan />,
-    },
-    {
-        path:'/Tentangkami',
-        element:<TentangKami />,
-    },
-]);
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
+  <BrowserRouter>
     <React.StrictMode>
-        <RouterProvider router={router} />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </React.StrictMode>
+  </BrowserRouter>,
 );
 
 // If you want to start measuring performance in your app, pass a function
