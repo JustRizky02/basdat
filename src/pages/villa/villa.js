@@ -25,12 +25,12 @@ const EMPTY_FILTERS = {
   sort: "recommended",
 };
 
-const formatPrice = (value) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
+// const formatPrice = (value) =>
+//   new Intl.NumberFormat("id-ID", {
+//     style: "currency",
+//     currency: "IDR",
+//     minimumFractionDigits: 0,
+//   }).format(value);
 
 function Listvilla() {
   const [villas, setVillas] = useState([]);
@@ -61,17 +61,17 @@ function Listvilla() {
 
   // Lokasi populer diambil otomatis dari data villa, bukan daftar tetap,
   // supaya chip filter selalu relevan dengan isi database.
-  const popularLocations = useMemo(() => {
-    const counts = new Map();
-    villas.forEach((villa) => {
-      if (!villa.location) return;
-      counts.set(villa.location, (counts.get(villa.location) || 0) + 1);
-    });
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([location]) => location);
-  }, [villas]);
+  // const popularLocations = useMemo(() => {
+  //   const counts = new Map();
+  //   villas.forEach((villa) => {
+  //     if (!villa.location) return;
+  //     counts.set(villa.location, (counts.get(villa.location) || 0) + 1);
+  //   });
+  //   return [...counts.entries()]
+  //     .sort((a, b) => b[1] - a[1])
+  //     .slice(0, 6)
+  //     .map(([location]) => location);
+  // }, [villas]);
 
   const maxAvailablePrice = useMemo(() => {
     if (villas.length === 0) return 0;

@@ -1,8 +1,8 @@
-import React from "react";
+
 import { Link } from "react-router-dom";
 
 function CardVillaList({ villa }) {
-  const { id, images, name, location, price_per_night, capacity } = villa;
+  const { id, images, name , price_per_night } = villa;
 
   // Fungsi untuk format harga
   const formatPrice = (price) => {
