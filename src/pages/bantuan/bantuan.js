@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "../../css/bantuancss/bantuan.css";
 import Navbar from "../navbar/navbar";
 import Footer from "../footer/footer";
 
@@ -24,25 +23,30 @@ const Bantuan = () => {
         setSubmitted(true);
     };
 
+    const fieldClass =
+        "w-full rounded-[5px] border border-[#e5e7eb] p-2.5 text-base transition-colors duration-200 focus:border-[#2563eb] focus:outline-none focus:shadow-[0_0_5px_rgba(37,99,235,0.5)]";
+    const groupClass = "mb-[15px]";
+    const labelClass = "mb-[5px] block font-semibold text-[#374151]";
+
     return (
-        <div className="bantuan">
+        <div className="flex min-h-screen flex-col bg-[#f3f4f6] font-arial">
             <Navbar />
-            <div className="bantuan__container">
+            <div className="flex flex-1 items-center justify-center p-5">
                 {submitted ? (
-                    <div className="bantuan__thankyou">
-                        <h2 className="bantuan__title--thankyou">
+                    <div className="text-center">
+                        <h2 className="mb-2.5 text-2xl text-[#22c55e]">
                             Terima kasih!
                         </h2>
-                        <p className="bantuan__message">
+                        <p className="text-[#4b5563]">
                             Kami telah menerima pesan Anda dan akan segera menghubungi Anda.
                         </p>
                     </div>
                 ) : (
-                    <div className="form-card">
-                        <h1 className="form-card__title">Form Bantuan</h1>
-                        <form className="form-card__form" onSubmit={handleSubmit}>
-                            <div className="form-card__group">
-                                <label className="form-card__label" htmlFor="name">Nama</label>
+                    <div className="w-[90%] rounded-[10px] bg-white p-5 shadow-[0_4px_6px_rgba(0,0,0,0.1)]">
+                        <h1 className="mb-5 text-center text-[1.8rem] text-[#2563eb]">Form Bantuan</h1>
+                        <form onSubmit={handleSubmit}>
+                            <div className={groupClass}>
+                                <label className={labelClass} htmlFor="name">Nama</label>
                                 <input
                                     id="name"
                                     type="text"
@@ -51,11 +55,11 @@ const Bantuan = () => {
                                     onChange={handleChange}
                                     placeholder="Masukkan nama Anda"
                                     required
-                                    className="form-card__input"
+                                    className={fieldClass}
                                 />
                             </div>
-                            <div className="form-card__group">
-                                <label className="form-card__label" htmlFor="email">Email</label>
+                            <div className={groupClass}>
+                                <label className={labelClass} htmlFor="email">Email</label>
                                 <input
                                     id="email"
                                     type="email"
@@ -64,25 +68,25 @@ const Bantuan = () => {
                                     onChange={handleChange}
                                     placeholder="Masukkan email Anda"
                                     required
-                                    className="form-card__input"
+                                    className={fieldClass}
                                 />
                             </div>
-                            <div className="form-card__group">
-                                <label className="form-card__label" htmlFor="category">Kategori</label>
+                            <div className={groupClass}>
+                                <label className={labelClass} htmlFor="category">Kategori</label>
                                 <select
                                     id="category"
                                     name="category"
                                     value={formData.category}
                                     onChange={handleChange}
-                                    className="form-card__select"
+                                    className={fieldClass}
                                 >
                                     <option value="General Inquiry">Pertanyaan Umum</option>
                                     <option value="Technical Issue">Masalah Teknis</option>
                                     <option value="Billing">Tagihan</option>
                                 </select>
                             </div>
-                            <div className="form-card__group">
-                                <label className="form-card__label" htmlFor="message">Pesan</label>
+                            <div className={groupClass}>
+                                <label className={labelClass} htmlFor="message">Pesan</label>
                                 <textarea
                                     id="message"
                                     name="message"
@@ -91,10 +95,13 @@ const Bantuan = () => {
                                     placeholder="Tulis pesan Anda di sini"
                                     rows="4"
                                     required
-                                    className="form-card__textarea"
+                                    className={fieldClass}
                                 ></textarea>
                             </div>
-                            <button className="form-card__submit" type="submit">
+                            <button
+                                className="block w-full cursor-pointer rounded-[5px] bg-[#2563eb] p-3 text-base text-white transition-colors duration-300 hover:bg-[#1e3a8a]"
+                                type="submit"
+                            >
                                 Kirim Pesan
                             </button>
                         </form>
